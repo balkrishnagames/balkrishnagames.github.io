@@ -1,0 +1,25 @@
+# Balkrishna Enterprise
+
+> Balkrishna Enterprise makes puzzle, reflex and card games and mindfulness apps for Android. Every app is free to play.
+
+Contact: balkrishnagames@gmail.com
+
+## Games and apps on Google Play
+- [Sudoku Master](https://play.google.com/store/apps/details?id=com.balkrishna.sudokumaster): Classic Sudoku in many languages
+- [Word Search](https://play.google.com/store/apps/details?id=com.balkrishna.wordsearch): Find the words, in your language
+- [2048](https://play.google.com/store/apps/details?id=com.balkrishnaenterprise.game2048): Slide and merge to reach 2048
+- [Block Forge](https://play.google.com/store/apps/details?id=com.pocketforge.blockforge): Fit the blocks, clear the lines
+- [Arrow Escape](https://play.google.com/store/apps/details?id=com.balkrishnaenterprise.arrowescape): Free every arrow from the board
+- [Cat Nook](https://play.google.com/store/apps/details?id=com.balkrishna.catnook): Dare to solve the cosy cat puzzles
+- [Stack Blaze](https://play.google.com/store/apps/details?id=com.balkrishna.stackblaze): Stack fast and keep your balance
+- [Spindle](https://play.google.com/store/apps/details?id=com.balkrishna.spindle): Train your mind and your fingers
+- [Balkrishna Cards](https://play.google.com/store/apps/details?id=com.balkrishna.cards): 3 Patti and many more card games
+- [Ananta Japa](https://play.google.com/store/apps/details?id=com.anantajapa.app): Japa counter, meditation and reminders
+- [Sticky Notes Pro](https://play.google.com/store/apps/details?id=com.balkrishna.stickynoteswidgetpro): Keep notes on your home screen
+
+## Coming next
+- [Double or Half](https://balkrishnagames.github.io/doubleorhalf_public/): a free puzzle platformer where you merge to double your number and split to halve it
+- [Number Smash](https://balkrishnagames.github.io/numbersmash_public/): a free cannon puzzle game, match the numbers and bring the tower down
+
+## Other pages
+- [Sudoku Master site](https://balkrishnagames.github.io/sudoku-master_public/)
