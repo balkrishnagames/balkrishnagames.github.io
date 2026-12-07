@@ -3,51 +3,488 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Balkrishna Enterprise</title>
+<title>Balkrishna Enterprise | Small games, hard to put down</title>
+<meta name="description" content="Balkrishna Enterprise makes puzzle, reflex and card games and mindfulness apps for Android. Eleven games and apps are on Google Play, and Double or Half and Number Smash are coming next.">
+<meta property="og:title" content="Balkrishna Enterprise | Small games, hard to put down">
+<meta property="og:description" content="Puzzle, reflex and card games and mindfulness apps for Android.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://balkrishnagames.github.io/">
+<meta name="theme-color" content="#2342f5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232342f5'/%3E%3Crect x='10' y='10' width='20' height='20' rx='5' fill='%23ffc93c'/%3E%3Crect x='34' y='10' width='20' height='20' rx='5' fill='%23ff5d5d'/%3E%3Crect x='10' y='34' width='20' height='20' rx='5' fill='%232ec4a6'/%3E%3Crect x='34' y='34' width='20' height='20' rx='5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  :root { --ink:#1f2430; --muted:#5b6472; --line:#e3e7ee; --bg:#ffffff; --accent:#2a6df4; --card:#f7f9fc; }
-  @media (prefers-color-scheme: dark) {
-    :root { --ink:#e8ecf3; --muted:#a4adbb; --line:#2b3240; --bg:#12151b; --accent:#79a6ff; --card:#191d25; }
-  }
-  body { margin:0; background:var(--bg); color:var(--ink);
-         font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
-  .wrap { max-width:42rem; margin:0 auto; padding:4rem 1.25rem 5rem; }
-  h1 { font-size:2rem; margin:0 0 .3rem; }
-  .sub { color:var(--muted); margin:0 0 2.5rem; }
-  h2 { font-size:1.05rem; margin:2rem 0 .6rem; }
-  a { color:var(--accent); }
-  a.card { display:block; text-decoration:none; color:inherit; background:var(--card);
-           border:1px solid var(--line); border-radius:12px; padding:1.1rem 1.25rem; margin:.7rem 0; }
-  a.card:hover { border-color:var(--accent); }
-  .card strong { display:block; color:var(--accent); margin-bottom:.15rem; }
-  .card span { color:var(--muted); font-size:.94rem; }
-  footer { margin-top:3rem; padding-top:1.25rem; border-top:1px solid var(--line);
-           color:var(--muted); font-size:.9rem; }
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:500 800;font-display:swap;src:url(assets/fonts/bricolage.woff2) format('woff2');}
+@font-face{font-family:'Figtree';font-style:normal;font-weight:400 700;font-display:swap;src:url(assets/fonts/figtree.woff2) format('woff2');}
+
+:root{
+  --ink:#14213d;      /* text, dark band */
+  --cobalt:#2342f5;   /* hero field */
+  --paper:#f3f6fc;    /* page */
+  --line:#d6dded;
+  --muted:#4d5877;
+  --sun:#ffc93c; --coral:#ff5d5d; --pink:#f15bb5; --violet:#9b5de5; --blue:#4d6bfe; --sky:#00bbf9; --mint:#2ec4a6; --green:#06d6a0; --orange:#ff9f43;
+  --display:'Bricolage Grotesque','Trebuchet MS',system-ui,sans-serif;
+  --text:'Figtree',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 var(--text);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:6px}
+.wrap{max-width:72rem;margin:0 auto;padding:0 1.5rem}
+h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.025em;line-height:1.05;margin:0}
+
+/* ---------- hero ---------- */
+.hero{background:var(--cobalt);color:#fff;position:relative}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:1.25rem 0}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;font-family:var(--display);font-weight:700;font-size:1.15rem;letter-spacing:-.01em}
+.mark{display:grid;grid-template-columns:1fr 1fr;gap:3px;width:1.9rem;height:1.9rem}
+.mark i{border-radius:3px}
+.mark i:nth-child(1){background:var(--sun)}.mark i:nth-child(2){background:var(--coral)}
+.mark i:nth-child(3){background:var(--mint)}.mark i:nth-child(4){background:#fff}
+.nav ul{display:flex;gap:1.6rem;list-style:none;margin:0;padding:0;font-weight:600;font-size:.98rem}
+.nav a.link{text-decoration:none;opacity:.88}
+.nav a.link:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3rem;align-items:center;padding:3.2rem 0 5.5rem}
+.hero h1{font-size:clamp(2.9rem,7.4vw,6rem);line-height:.98;letter-spacing:-.04em;max-width:10.5ch}
+.hero .lede{font-size:1.2rem;max-width:34rem;margin:1.6rem 0 2.2rem;color:#dfe5ff}
+.actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{display:inline-block;font:700 1rem var(--text);padding:.95rem 1.5rem;border-radius:.9rem;text-decoration:none;background:var(--sun);color:var(--ink);box-shadow:0 5px 0 #c99a1b;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(2px);box-shadow:0 3px 0 #c99a1b}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 2px #fff}
+
+/* the hero toy: a small merge board you can really play */
+.toy{justify-self:end;width:min(100%,27rem)}
+.board{--gap:.6rem;background:#1a33c4;border-radius:1.7rem;padding:var(--gap);box-shadow:0 22px 0 -10px rgba(10,20,90,.45);touch-action:none;outline-offset:6px}
+.cells{position:relative;aspect-ratio:1;background:
+  radial-gradient(circle,#2a47d9 0 62%,transparent 63%) 0 0/25% 25%;}
+.tile{--r:0;--c:0;position:absolute;left:0;top:0;width:calc((100% - 3 * var(--gap)) / 4);height:calc((100% - 3 * var(--gap)) / 4);margin:0;
+  transform:translate(calc(var(--c) * (100% + var(--gap))),calc(var(--r) * (100% + var(--gap))));transition:transform .13s ease-out;
+  display:grid;place-items:center;border-radius:.9rem;font:800 clamp(1.4rem,5.4vw,2.1rem)/1 var(--display);color:var(--ink);box-shadow:inset 0 -.28rem 0 rgba(0,0,0,.16)}
+.tile b{font-weight:800}
+.tile.v2{background:var(--sun)}.tile.v4{background:var(--orange)}.tile.v8{background:var(--coral);color:#fff}.tile.v16{background:var(--pink);color:#fff}
+.tile.v32{background:var(--violet);color:#fff}.tile.v64{background:var(--blue);color:#fff}.tile.v128{background:var(--sky)}
+.tile.v256{background:var(--mint)}.tile.v512{background:var(--green)}.tile.v1024,.tile.v2048,.tile.big{background:#fff;color:var(--cobalt)}
+.tile.v128 b,.tile.v256 b,.tile.v512 b{font-size:.86em}.tile.v1024 b,.tile.v2048 b{font-size:.7em}
+.tile.drop{animation:drop .5s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--i,0) * 70ms)}
+.tile.pop{animation:pop .18s ease-out}
+@keyframes drop{from{opacity:0;translate:0 -2.2rem;scale:.7}to{opacity:1;translate:0 0;scale:1}}
+@keyframes pop{50%{scale:1.14}}
+.toy-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:1.1rem;color:#dfe5ff;font-size:.95rem}
+.pad{display:flex;gap:.4rem}
+.pad button,.again{font:700 1rem var(--text);cursor:pointer;border:0;border-radius:.7rem;background:rgba(255,255,255,.16);color:#fff;min-width:2.5rem;height:2.5rem;padding:0 .8rem}
+.pad button:hover,.again:hover{background:rgba(255,255,255,.3)}
+.again{background:var(--sun);color:var(--ink)}
+.stuck{display:none;margin-top:.8rem;align-items:center;justify-content:space-between;gap:1rem;background:rgba(0,0,0,.2);padding:.6rem .8rem .6rem 1rem;border-radius:.8rem}
+.stuck.on{display:flex}
+
+/* ---------- games ---------- */
+section{padding:5rem 0 0;scroll-margin-top:1rem}
+.head{max-width:46rem;margin-bottom:2.6rem}
+.head h2{font-size:clamp(2rem,4.6vw,3.2rem)}
+.head p{color:var(--muted);margin:.9rem 0 0}
+.group{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:1rem 2rem;padding:1.6rem 0 2rem;border-top:2px solid var(--ink)}
+.group h3{font-size:1.5rem;letter-spacing:-.02em;align-self:start}
+.group .note{display:block;font:400 .95rem/1.5 var(--text);color:var(--muted);letter-spacing:0;margin-top:.35rem}
+.rows{list-style:none;margin:0;padding:0}
+.rows li+li{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:3.4rem minmax(0,1fr) auto;gap:1.1rem;align-items:center;padding:1rem .5rem;text-decoration:none;border-radius:1rem;transition:background .15s}
+.row:hover{background:#fff}
+.glyph{display:grid;place-items:center;width:3.4rem;height:3.4rem;border-radius:.95rem;font:800 1.6rem/1 var(--display);color:var(--ink);background:var(--t);box-shadow:inset 0 -.25rem 0 rgba(0,0,0,.16);transition:transform .18s cubic-bezier(.3,1.6,.5,1)}
+.row:hover .glyph{transform:rotate(-7deg) scale(1.06)}
+.row strong{display:block;font:700 1.2rem/1.2 var(--display);letter-spacing:-.015em}
+.row .what{display:block;color:var(--muted);font-size:.98rem;margin-top:.15rem}
+.row .kind{font-weight:600;color:var(--ink);font-size:.86rem}
+.play{font-weight:700;font-size:.95rem;white-space:nowrap;padding:.5rem .9rem;border-radius:999px;box-shadow:inset 0 0 0 2px var(--ink);transition:background .15s,color .15s}
+.row:hover .play{background:var(--ink);color:#fff}
+
+
+/* ---------- hero icon wall ---------- */
+.wall{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(.6rem,1.6vw,1.1rem);justify-self:end;width:min(100%,37rem);padding:0 0 4rem}
+.ic{display:block;transform:rotate(var(--rot,0deg)) translateY(var(--dy,0));transition:transform .2s cubic-bezier(.3,1.6,.5,1);animation:rise .6s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(var(--i) * 60ms)}
+.ic img{display:block;width:100%;height:auto;border-radius:22.5%;box-shadow:0 .5rem 0 rgba(8,16,90,.35),0 1rem 1.6rem rgba(8,16,90,.25)}
+.ic:hover,.ic:focus-visible{transform:rotate(0) translateY(-.4rem) scale(1.08);z-index:2}
+.ic:nth-child(1){--rot:-5deg}.ic:nth-child(2){--rot:3deg;--dy:1.2rem}.ic:nth-child(3){--rot:-2deg}.ic:nth-child(4){--rot:6deg;--dy:.8rem}
+.ic:nth-child(5){--rot:4deg;--dy:-.6rem}.ic:nth-child(6){--rot:-4deg;--dy:.5rem}.ic:nth-child(7){--rot:2deg;--dy:-1rem}.ic:nth-child(8){--rot:-6deg}
+.ic:nth-child(9){--rot:5deg}.ic:nth-child(10){--rot:-3deg;--dy:.7rem}.ic:nth-child(11){--rot:3deg}
+.mascot{position:absolute;right:-1.4rem;bottom:-1.2rem;width:44%;height:auto;filter:drop-shadow(0 .8rem 0 rgba(8,16,90,.3));animation:rise .7s cubic-bezier(.3,1.4,.5,1) .75s both;pointer-events:none}
+@keyframes rise{from{opacity:0;translate:0 1.6rem;scale:.85}to{opacity:1;translate:0 0;scale:1}}
+@media (prefers-reduced-motion:reduce){.ic,.mascot{animation:none}.ic{transition:none}}
+
+/* ---------- shelves ---------- */
+.shelf{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(7.4rem,1fr));gap:1.8rem 1rem}
+.game{display:block;text-decoration:none;text-align:left}
+.game img{display:block;width:6.2rem;height:6.2rem;border-radius:22.5%;margin-bottom:.8rem;box-shadow:0 .35rem 0 rgba(20,33,61,.18),0 .8rem 1.2rem rgba(20,33,61,.12);transition:transform .2s cubic-bezier(.3,1.6,.5,1),box-shadow .2s}
+.game:hover img,.game:focus-visible img{transform:translateY(-.35rem) rotate(-3deg);box-shadow:0 .7rem 0 rgba(20,33,61,.18),0 1.2rem 1.6rem rgba(20,33,61,.16)}
+.game strong{display:block;font:700 1.1rem/1.2 var(--display);letter-spacing:-.015em}
+.game span{display:block;color:var(--muted);font-size:.9rem;line-height:1.35;margin-top:.15rem}
+@media (prefers-reduced-motion:reduce){.game img{transition:none}}
+
+/* ---------- play band ---------- */
+.playband .panel{background:var(--cobalt);color:#fff;border-radius:2rem;padding:clamp(1.6rem,4vw,3.4rem);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,26rem);gap:2.5rem;align-items:center;overflow:hidden}
+.pcopy{position:relative}
+.pcopy img{width:min(60%,15rem);height:auto;display:block;margin:0 0 1rem -.8rem;filter:drop-shadow(0 .7rem 0 rgba(8,16,90,.3))}
+.pcopy h2{font-size:clamp(2rem,4.6vw,3.2rem)}
+.pcopy p{color:#dfe5ff;margin:.9rem 0 0;max-width:26rem}
+.playband .toy{justify-self:stretch;width:100%}
+@media (max-width:56rem){.playband .panel{grid-template-columns:1fr}}
+
+/* ---------- coming next ---------- */
+.next{background:var(--ink);color:#fff;margin-top:6rem;padding:5.5rem 0}
+.next .head p{color:#b9c4e6}
+.feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:3rem;align-items:center;margin-top:3.4rem}
+.feature+.feature{margin-top:5rem}
+.feature.flip .copy{order:2}
+.feature h3{font-size:clamp(1.9rem,4vw,2.8rem)}
+.feature p{color:#cfd8f3;margin:1rem 0 1.4rem;max-width:30rem}
+.feature a.more{display:inline-block;font-weight:700;color:var(--ink);background:var(--sun);padding:.7rem 1.2rem;border-radius:.8rem;text-decoration:none}
+.feature a.more:hover{background:#fff}
+.shots{display:flex;gap:1rem;align-items:flex-start}
+.shots img{display:block;width:100%;height:auto;border-radius:1.2rem;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.shots.phones img{width:calc(50% - .5rem)}
+.shots.phones img+img{margin-top:2.4rem}
+.shots.wide{flex-direction:column}
+.shots.wide img+img{width:78%;align-self:flex-end;margin-top:-3.2rem;border:4px solid var(--ink)}
+.soon{display:inline-block;font-weight:700;font-size:.9rem;background:#fff;color:var(--ink);padding:.2rem .75rem;border-radius:999px;margin-bottom:1rem}
+
+/* ---------- studio ---------- */
+.studio{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:3rem;align-items:start}
+.studio h2{font-size:clamp(2.2rem,5.4vw,4rem);max-width:12ch}
+.studio p{margin:0 0 1.1rem;max-width:34rem}
+.studio .say{color:var(--muted)}
+.studio a.mail{font:700 1.3rem var(--display);letter-spacing:-.01em;text-decoration-thickness:3px;text-underline-offset:6px;text-decoration-color:var(--coral)}
+
+
+/* ---------- privacy list ---------- */
+.legal{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(18rem,1fr));gap:0 2.5rem}
+.legal li{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem 1.1rem;padding:.9rem 0;border-top:1px solid var(--line)}
+.legal strong{flex:1 0 100%;font:700 1.05rem var(--display);letter-spacing:-.01em}
+.legal a{font-weight:600;font-size:.95rem;text-decoration-color:var(--cobalt);text-underline-offset:4px;text-decoration-thickness:2px}
+
+/* ---------- footer ---------- */
+footer{margin-top:6rem;border-top:2px solid var(--ink);padding:2rem 0 3rem;color:var(--muted);font-size:.95rem}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1.5rem}
+footer ul{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;list-style:none;margin:0;padding:0;font-weight:600}
+footer a{color:var(--ink)}
+footer small{display:block;margin-top:1.4rem;font-size:.85rem;max-width:44rem}
+
+/* ---------- small screens ---------- */
+@media (max-width:56rem){
+  .hero-grid{grid-template-columns:1fr;padding-bottom:4rem}
+  .wall{justify-self:center;width:min(100%,26rem)}
+  .group{grid-template-columns:1fr}
+  .feature,.studio{grid-template-columns:1fr}
+  .feature.flip .copy{order:0}
+  .nav ul li:nth-child(n+3){display:none}
+}
+@media (max-width:34rem){
+  .row{grid-template-columns:3rem minmax(0,1fr);}
+  .row .play{display:none}
+  .glyph{width:3rem;height:3rem;font-size:1.4rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .tile,.glyph,.btn{transition:none}
+  .tile.drop,.tile.pop{animation:none}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <h1>Balkrishna Enterprise</h1>
-  <p class="sub">Mobile games and applications</p>
+<header class="hero">
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Balkrishna Enterprise</a>
+      <ul>
+        <li><a class="link" href="#games">Games and apps</a></li>
+        <li><a class="link" href="#next">Coming next</a></li>
+        <li><a class="link" href="#studio">Studio</a></li>
+        <li><a class="link" href="#legal">Privacy</a></li>
+        <li><a class="link" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="hero-grid" id="top">
+      <div>
+        <h1>Small games, hard to put down.</h1>
+        <p class="lede">Makers of Sudoku Master, Word Search, Arrow Escape, Stack Blaze and seven more games and apps for Android. Two new games are on the way.</p>
+        <div class="actions">
+          <a class="btn" href="#games">See our games</a>
+          <a class="btn ghost" href="#next">See what's next</a>
+        </div>
+      </div>
+      <div class="wall" aria-label="Our games and apps">
+        <a class="ic" style="--i:0" href="https://play.google.com/store/apps/details?id=com.balkrishna.sudokumaster" target="_blank" rel="noopener" title="Sudoku Master"><img src="assets/icons/sudoku.png" width="256" height="256" alt="Sudoku Master"></a>
+        <a class="ic" style="--i:1" href="https://play.google.com/store/apps/details?id=com.balkrishnaenterprise.game2048" target="_blank" rel="noopener" title="2048"><img src="assets/icons/game2048.png" width="256" height="256" alt="2048"></a>
+        <a class="ic" style="--i:2" href="https://play.google.com/store/apps/details?id=com.balkrishnaenterprise.arrowescape" target="_blank" rel="noopener" title="Arrow Escape"><img src="assets/icons/arrowescape.png" width="256" height="256" alt="Arrow Escape"></a>
+        <a class="ic" style="--i:3" href="https://play.google.com/store/apps/details?id=com.balkrishna.wordsearch" target="_blank" rel="noopener" title="Word Search"><img src="assets/icons/wordsearch.png" width="256" height="256" alt="Word Search"></a>
+        <a class="ic" style="--i:4" href="https://play.google.com/store/apps/details?id=com.balkrishna.catnook" target="_blank" rel="noopener" title="Cat Nook"><img src="assets/icons/catnook.png" width="256" height="256" alt="Cat Nook"></a>
+        <a class="ic" style="--i:5" href="https://play.google.com/store/apps/details?id=com.pocketforge.blockforge" target="_blank" rel="noopener" title="Block Forge"><img src="assets/icons/blockforge.png" width="256" height="256" alt="Block Forge"></a>
+        <a class="ic" style="--i:6" href="https://play.google.com/store/apps/details?id=com.balkrishna.stackblaze" target="_blank" rel="noopener" title="Stack Blaze"><img src="assets/icons/stackblaze.png" width="256" height="256" alt="Stack Blaze"></a>
+        <a class="ic" style="--i:7" href="https://play.google.com/store/apps/details?id=com.balkrishna.cards" target="_blank" rel="noopener" title="Balkrishna Cards"><img src="assets/icons/cards.png" width="256" height="256" alt="Balkrishna Cards"></a>
+        <a class="ic" style="--i:8" href="https://play.google.com/store/apps/details?id=com.balkrishna.spindle" target="_blank" rel="noopener" title="Spindle"><img src="assets/icons/spindle.png" width="256" height="256" alt="Spindle"></a>
+        <a class="ic" style="--i:9" href="https://play.google.com/store/apps/details?id=com.anantajapa.app" target="_blank" rel="noopener" title="Ananta Japa"><img src="assets/icons/ananta.png" width="256" height="256" alt="Ananta Japa"></a>
+        <a class="ic" style="--i:10" href="https://play.google.com/store/apps/details?id=com.balkrishna.stickynoteswidgetpro" target="_blank" rel="noopener" title="Sticky Notes Pro"><img src="assets/icons/sticky.png" width="256" height="256" alt="Sticky Notes Pro"></a>
+        <img class="mascot" src="assets/img/panda.png" width="520" height="520" alt="" aria-hidden="true">
+      </div>
+    </div>
+  </div>
+</header>
 
-  <h2>Our apps</h2>
+<main>
+  <section id="games">
+    <div class="wrap">
+      <div class="head">
+        <h2>Our games and apps on Google Play</h2>
+        <p>Eleven games and apps, from number puzzles in many languages to a japa counter for your daily practice. Tap any one to open its store page.</p>
+      </div>
 
-  <a class="card" href="https://play.google.com/store/apps/details?id=com.balkrishnaenterprise.arrowescape">
-    <strong>Arrow Escape</strong>
-    <span>A line-and-arrow logic puzzle. Clear every arrow off the board — the order you tap in is the puzzle.</span>
-  </a>
+      <div class="group">
+        <h3>Puzzle games<span class="note">Logic, words and numbers.</span></h3>
+        <ul class="shelf">
+          <li><a class="game" href="https://play.google.com/store/apps/details?id=com.balkrishna.sudokumaster" target="_blank" rel="noopener"><img src="assets/icons/sudoku.png" width="256" height="256" alt="" loading="lazy"><strong>Sudoku Master</strong><span>Multilingual puzzle</span></a></li>
+          <li><a class="game" href="https://play.google.com/store/apps/details?id=com.balkrishna.wordsearch" target="_blank" rel="noopener"><img src="assets/icons/wordsearch.png" width="256" height="256" alt="" loading="lazy"><strong>Word Search</strong><span>Multilingual puzzle</span></a></li>
+          <li><a class="game" href="https://play.google.com/store/apps/details?id=com.balkrishnaenterprise.game2048" target="_blank" rel="noopener"><img src="assets/icons/game2048.png" width="256" height="256" alt="" loading="lazy"><strong>2048</strong><span>Puzzle</span></a></li>
+          <li><a class="game" href="https://play.google.com/store/apps/details?id=com.pocketforge.blockforge" target="_blank" rel="noopener"><img src="assets/icons/blockforge.png" width="256" height="256" alt="" loading="lazy"><strong>Block Forge</strong><span>Puzzle</span></a></li>
+          <li><a class="game" href="https://play.google.com/store/apps/details?id=com.balkrishnaenterprise.arrowescape" target="_blank" rel="noopener"><img src="assets/icons/arrowescape.png" width="256" height="256" alt="" loading="lazy"><strong>Arrow Escape</strong><span>Puzzle</span></a></li>
+          <li><a class="game" href="https://play.google.com/store/apps/details?id=com.balkrishna.catnook" target="_blank" rel="noopener"><img src="assets/icons/catnook.png" width="256" height="256" alt="" loading="lazy"><strong>Cat Nook</strong><span>Dare puzzle</span></a></li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3>Mind and reflex<span class="note">Quick rounds that train your timing.</span></h3>
+        <ul class="shelf">
+          <li><a class="game" href="https://play.google.com/store/apps/details?id=com.balkrishna.stackblaze" target="_blank" rel="noopener"><img src="assets/icons/stackblaze.png" width="256" height="256" alt="" loading="lazy"><strong>Stack Blaze</strong><span>Mind and finger coordination</span></a></li>
+          <li><a class="game" href="https://play.google.com/store/apps/details?id=com.balkrishna.spindle" target="_blank" rel="noopener"><img src="assets/icons/spindle.png" width="256" height="256" alt="" loading="lazy"><strong>Spindle</strong><span>Mind and finger coordination</span></a></li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3>Card games<span class="note">For game night, anywhere.</span></h3>
+        <ul class="shelf">
+          <li><a class="game" href="https://play.google.com/store/apps/details?id=com.balkrishna.cards" target="_blank" rel="noopener"><img src="assets/icons/cards.png" width="256" height="256" alt="" loading="lazy"><strong>Balkrishna Cards</strong><span>3 Patti and more</span></a></li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3>Mindfulness and notes<span class="note">Small tools for a steadier day.</span></h3>
+        <ul class="shelf">
+          <li><a class="game" href="https://play.google.com/store/apps/details?id=com.anantajapa.app" target="_blank" rel="noopener"><img src="assets/icons/ananta.png" width="256" height="256" alt="" loading="lazy"><strong>Ananta Japa</strong><span>Meditation and japa counter</span></a></li>
+          <li><a class="game" href="https://play.google.com/store/apps/details?id=com.balkrishna.stickynoteswidgetpro" target="_blank" rel="noopener"><img src="assets/icons/sticky.png" width="256" height="256" alt="" loading="lazy"><strong>Sticky Notes Pro</strong><span>Notes keeper</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
-  <h2>Legal &amp; support</h2>
+  <section class="playband" id="play">
+    <div class="wrap">
+      <div class="panel">
+        <div class="pcopy">
+          <img src="assets/img/capkid.png" width="520" height="520" alt="" aria-hidden="true">
+          <h2>Take a minute.</h2>
+          <p>This is the kind of game we like: one idea, no instructions. Slide the tiles and join the matching numbers.</p>
+        </div>
+      <div class="toy">
+        <div class="board" id="board" tabindex="0" role="application" aria-label="A small merge game. Swipe the board or use the arrow keys to slide the tiles. Matching tiles join and double.">
+          <div class="cells" id="cells"></div>
+        </div>
+        <div class="toy-bar">
+          <span id="best" aria-live="polite">Swipe, or press the arrow keys</span>
+          <span class="pad" role="group" aria-label="Move the tiles">
+            <button type="button" data-dir="left" aria-label="Slide left">&#8592;</button>
+            <button type="button" data-dir="up" aria-label="Slide up">&#8593;</button>
+            <button type="button" data-dir="down" aria-label="Slide down">&#8595;</button>
+            <button type="button" data-dir="right" aria-label="Slide right">&#8594;</button>
+          </span>
+        </div>
+        <div class="stuck" id="stuck" role="status"><span>No more moves.</span><button class="again" id="again" type="button">New board</button></div>
+      </div>
+      </div>
+    </div>
+  </section>
 
-  <a class="card" href="https://balkrishnagames.github.io/ArrowEscape_declaration/">
-    <strong>Arrow Escape — privacy policy, terms &amp; support</strong>
-    <span>Policy documents and contact details for Arrow Escape.</span>
-  </a>
+  <div class="next" id="next">
+    <div class="wrap">
+      <div class="head">
+        <h2>Coming next</h2>
+        <p>Two new games are in testing. Both were built around one idea: every move should feel good.</p>
+      </div>
 
-  <footer>
-    Contact: <a href="mailto:balkrishnagames@gmail.com">balkrishnagames@gmail.com</a><br>
-    &copy; Balkrishna Enterprise. Not affiliated with or endorsed by Google LLC.
-  </footer>
-</div>
+      <div class="feature">
+        <div class="copy">
+          <span class="soon">Coming soon</span>
+          <h3>Double or Half</h3>
+          <p>A platform puzzle where your number is your body. Jump to double it, split to halve it, and reach the flag. Your Panda or Cap Kid grows rounder with every merge, cries when it falls, and dances when you win.</p>
+          <a class="more" href="https://balkrishnagames.github.io/doubleorhalf_public/">Privacy and info</a>
+        </div>
+        <div class="shots wide">
+          <img src="assets/img/doubleorhalf-play.jpg" width="1200" height="540" alt="Double or Half: a round Panda holding the number 8 on a canyon level with coins, a gem and a flag" loading="lazy">
+          <img src="assets/img/doubleorhalf-win.jpg" width="1200" height="540" alt="Double or Half level clear screen with the character dancing on a stage" loading="lazy">
+        </div>
+      </div>
+
+      <div class="feature flip">
+        <div class="copy">
+          <span class="soon">Coming soon</span>
+          <h3>Number Smash</h3>
+          <p>Aim the cannon, smash matching number cubes together and watch them grow into bigger ones. Hundreds of levels, a limited number of balls, and a king cube waiting at the end of each world.</p>
+          <a class="more" href="https://balkrishnagames.github.io/numbersmash_public/">Privacy and info</a>
+        </div>
+        <div class="shots phones">
+          <img src="assets/img/numbersmash-play.jpg" width="560" height="1244" alt="Number Smash: a cannon aiming at a field of numbered cubes" loading="lazy">
+          <img src="assets/img/numbersmash-level.jpg" width="560" height="1244" alt="Number Smash: a later level with more cubes and fewer balls" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="studio">
+    <div class="wrap studio">
+      <h2>We design for the short session.</h2>
+      <div>
+        <p>Most people open a game for a minute between other things. We build for that minute: clear rules, quick rounds, and nothing in the way.</p>
+        <p class="say">Balkrishna Enterprise is a small studio. Every game is designed, drawn and tuned in-house, from the first sketch to the last level.</p>
+        <p id="contact">Say hello at <a class="mail" href="mailto:balkrishnagames@gmail.com">balkrishnagames@gmail.com</a></p>
+      </div>
+    </div>
+  </section>
+  <section id="legal">
+    <div class="wrap">
+      <div class="head">
+        <h2>Privacy and support</h2>
+        <p>The privacy policy for every game and app, and where to find terms and account deletion. For anything else, write to <a href="mailto:balkrishnagames@gmail.com">balkrishnagames@gmail.com</a>.</p>
+      </div>
+      <ul class="legal">
+        <li><strong>Word Search</strong><a href="https://balkrishnagames.github.io/wordsearch-legal/privacy-policy.html">Privacy policy</a><a href="https://balkrishnagames.github.io/wordsearch-legal/">Terms and support</a></li>
+        <li><strong>2048</strong><a href="https://phileinpepsi.github.io/Nexus2048/PRIVACY_POLICY.html">Privacy policy</a></li>
+        <li><strong>Block Forge</strong><a href="https://balkrishnagames.github.io/Block_puzzle/privacy-policy.html">Privacy policy</a><a href="https://balkrishnagames.github.io/Block_puzzle/">Terms and support</a></li>
+        <li><strong>Arrow Escape</strong><a href="https://balkrishnagames.github.io/ArrowEscape_declaration/">Privacy policy</a></li>
+        <li><strong>Cat Nook</strong><a href="https://balkrishnagames.github.io/cat_nook/privacy.html">Privacy policy</a><a href="https://balkrishnagames.github.io/cat_nook/">Terms and support</a></li>
+        <li><strong>Stack Blaze</strong><a href="https://balkrishnagames.github.io/Stack_Blaze/privacy.html">Privacy policy</a><a href="https://balkrishnagames.github.io/Stack_Blaze/">Terms and support</a></li>
+        <li><strong>Spindle</strong><a href="https://balkrishnagames.github.io/spindle/privacy-policy.html">Privacy policy</a><a href="https://balkrishnagames.github.io/spindle/">Terms and support</a></li>
+        <li><strong>Balkrishna Cards</strong><a href="https://balkrishnagames.github.io/BalkrishnaCards/privacy.html">Privacy policy</a><a href="https://balkrishnagames.github.io/BalkrishnaCards/">Terms and support</a></li>
+        <li><strong>Ananta Japa</strong><a href="https://balkrishnagames.github.io/Ananta_chant_legal/privacy-policy.html">Privacy policy</a><a href="https://balkrishnagames.github.io/Ananta_chant_legal/">Terms and support</a></li>
+        <li><strong>Sticky Notes Pro</strong><a href="https://balkrishnagames.github.io/Sticky-Notes-privacy/">Privacy policy</a></li>
+        <li><strong>Double or Half</strong><a href="https://balkrishnagames.github.io/doubleorhalf_public/">Privacy policy</a></li>
+        <li><strong>Number Smash</strong><a href="https://balkrishnagames.github.io/numbersmash_public/">Privacy policy</a></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <ul aria-label="Footer">
+        <li><a href="#legal">Privacy and support</a></li>
+        <li><a href="mailto:balkrishnagames@gmail.com">Contact</a></li>
+      </ul>
+      <span>&copy; <span id="year">2026</span> Balkrishna Enterprise</span>
+    </div>
+    <small>This site uses no cookies and no trackers. Google Play and the Google Play logo are trademarks of Google LLC. This site is not affiliated with or endorsed by Google LLC.</small>
+  </div>
+</footer>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// ---- the hero toy: a tiny merge board ----
+(function () {
+  var N = 4, cells = document.getElementById('cells'), board = document.getElementById('board');
+  var best = document.getElementById('best'), stuck = document.getElementById('stuck');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var grid, tiles;
+  var start = [[2,0,4,0],[0,2,0,8],[0,0,16,0],[2,0,0,4]];
+
+  function make(v, r, c, i) {
+    var el = document.createElement('div');
+    el.className = 'tile v' + v + (reduce ? '' : ' drop');
+    el.style.setProperty('--i', i || 0);
+    el.innerHTML = '<b>' + v + '</b>';
+    cells.appendChild(el);
+    var t = { v: v, r: r, c: c, el: el };
+    place(t);
+    return t;
+  }
+  function place(t) { t.el.style.setProperty('--r', t.r); t.el.style.setProperty('--c', t.c); }
+  function paint(t) {
+    t.el.className = 'tile v' + t.v + (t.v > 2048 ? ' big' : '');
+    t.el.firstChild.textContent = t.v;
+  }
+  function reset() {
+    cells.innerHTML = ''; tiles = []; grid = [];
+    for (var r = 0; r < N; r++) { grid.push([null,null,null,null]); }
+    var i = 0;
+    for (r = 0; r < N; r++) for (var c = 0; c < N; c++) if (start[r][c]) { var t = make(start[r][c], r, c, i++); grid[r][c] = t; tiles.push(t); }
+    stuck.classList.remove('on'); score();
+  }
+  function score() {
+    var m = 0; tiles.forEach(function (t) { if (t.v > m) m = t.v; });
+    best.textContent = 'Biggest tile: ' + m;
+  }
+  function empty() {
+    var e = []; for (var r = 0; r < N; r++) for (var c = 0; c < N; c++) if (!grid[r][c]) e.push([r, c]);
+    return e;
+  }
+  function spawn() {
+    var e = empty(); if (!e.length) return;
+    var p = e[Math.floor(Math.random() * e.length)];
+    var t = make(Math.random() < .9 ? 2 : 4, p[0], p[1], 0);
+    grid[p[0]][p[1]] = t; tiles.push(t);
+  }
+  function canMove() {
+    if (empty().length) return true;
+    for (var r = 0; r < N; r++) for (var c = 0; c < N; c++) {
+      var v = grid[r][c].v;
+      if (c + 1 < N && grid[r][c + 1].v === v) return true;
+      if (r + 1 < N && grid[r + 1][c].v === v) return true;
+    }
+    return false;
+  }
+  function move(dir) {
+    var dr = dir === 'up' ? -1 : dir === 'down' ? 1 : 0, dc = dir === 'left' ? -1 : dir === 'right' ? 1 : 0;
+    var moved = false, gone = [], merged = [];
+    var rs = [0,1,2,3], cs = [0,1,2,3];
+    if (dr === 1) rs.reverse(); if (dc === 1) cs.reverse();
+    var done = {};
+    rs.forEach(function (r) { cs.forEach(function (c) {
+      var t = grid[r][c]; if (!t) return;
+      var nr = r, nc = c;
+      while (true) {
+        var tr = nr + dr, tc = nc + dc;
+        if (tr < 0 || tr >= N || tc < 0 || tc >= N) break;
+        var o = grid[tr][tc];
+        if (!o) { nr = tr; nc = tc; continue; }
+        if (o.v === t.v && !done[tr + ',' + tc]) { nr = tr; nc = tc; }
+        break;
+      }
+      if (nr === r && nc === c) return;
+      moved = true; grid[r][c] = null;
+      var target = grid[nr][nc];
+      t.r = nr; t.c = nc; place(t);
+      if (target) { done[nr + ',' + nc] = 1; gone.push(t); merged.push(target); }
+      else grid[nr][nc] = t;
+    }); });
+    if (!moved) return;
+    setTimeout(function () {
+      gone.forEach(function (t) { t.el.remove(); tiles.splice(tiles.indexOf(t), 1); });
+      merged.forEach(function (t) { t.v *= 2; paint(t); if (!reduce) { t.el.classList.add('pop'); } });
+      spawn(); score();
+      if (!canMove()) stuck.classList.add('on');
+    }, reduce ? 0 : 130);
+  }
+
+  var keys = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down' };
+  board.addEventListener('keydown', function (e) { if (keys[e.key]) { e.preventDefault(); move(keys[e.key]); } });
+  document.querySelectorAll('.pad button').forEach(function (b) { b.addEventListener('click', function () { move(b.dataset.dir); }); });
+  document.getElementById('again').addEventListener('click', reset);
+  var sx, sy;
+  board.addEventListener('pointerdown', function (e) { sx = e.clientX; sy = e.clientY; });
+  board.addEventListener('pointerup', function (e) {
+    if (sx == null) return;
+    var x = e.clientX - sx, y = e.clientY - sy; sx = null;
+    if (Math.max(Math.abs(x), Math.abs(y)) < 24) return;
+    move(Math.abs(x) > Math.abs(y) ? (x > 0 ? 'right' : 'left') : (y > 0 ? 'down' : 'up'));
+  });
+  reset();
+})();
+</script>
 </body>
 </html>
