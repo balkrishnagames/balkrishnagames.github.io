@@ -5,6 +5,7 @@
 Contact: balkrishnagames@gmail.com
 
 ## Games and apps on Google Play
+- [Double or Half](https://play.google.com/store/apps/details?id=com.balkrishnaenterprise.doubleorhalf): a free puzzle platformer, merge to double your number and split to halve it ([website](https://balkrishnagames.github.io/doubleorhalf_public/))
 - [Sudoku Master](https://play.google.com/store/apps/details?id=com.balkrishna.sudokumaster): Classic Sudoku in many languages
 - [Word Search](https://play.google.com/store/apps/details?id=com.balkrishna.wordsearch): Find the words, in your language
 - [2048](https://play.google.com/store/apps/details?id=com.balkrishnaenterprise.game2048): Slide and merge to reach 2048
@@ -18,7 +19,6 @@ Contact: balkrishnagames@gmail.com
 - [Sticky Notes Pro](https://play.google.com/store/apps/details?id=com.balkrishna.stickynoteswidgetpro): Keep notes on your home screen
 
 ## Coming next
-- [Double or Half](https://balkrishnagames.github.io/doubleorhalf_public/): a free puzzle platformer where you merge to double your number and split to halve it
 - [Number Smash](https://balkrishnagames.github.io/numbersmash_public/): a free cannon puzzle game, match the numbers and bring the tower down
 
 ## Other pages
