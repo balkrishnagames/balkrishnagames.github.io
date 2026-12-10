@@ -14,7 +14,4 @@ Sitemap: https://balkrishnagames.github.io/Sticky-Notes-privacy/sitemap.xml
 Sitemap: https://balkrishnagames.github.io/doubleorhalf_public/sitemap.xml
 Sitemap: https://balkrishnagames.github.io/numbersmash_public/sitemap.xml
 Sitemap: https://balkrishnagames.github.io/game2048_public/sitemap.xml
-Sitemap: https://balkrishnagames.github.io/Card_Desk/sitemap.xml
-Sitemap: https://balkrishnagames.github.io/BlockRush/sitemap.xml
-Sitemap: https://balkrishnagames.github.io/wall_smash/sitemap.xml
 Sitemap: https://balkrishnagames.github.io/BalkrishnaCards/sitemap.xml
