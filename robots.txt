@@ -2,3 +2,19 @@ User-agent: *
 Allow: /
 
 Sitemap: https://balkrishnagames.github.io/sitemap.xml
+Sitemap: https://balkrishnagames.github.io/sudoku-master_public/sitemap.xml
+Sitemap: https://balkrishnagames.github.io/wordsearch-legal/sitemap.xml
+Sitemap: https://balkrishnagames.github.io/Block_puzzle/sitemap.xml
+Sitemap: https://balkrishnagames.github.io/ArrowEscape_declaration/sitemap.xml
+Sitemap: https://balkrishnagames.github.io/cat_nook/sitemap.xml
+Sitemap: https://balkrishnagames.github.io/Stack_Blaze/sitemap.xml
+Sitemap: https://balkrishnagames.github.io/spindle/sitemap.xml
+Sitemap: https://balkrishnagames.github.io/Ananta_chant_legal/sitemap.xml
+Sitemap: https://balkrishnagames.github.io/Sticky-Notes-privacy/sitemap.xml
+Sitemap: https://balkrishnagames.github.io/doubleorhalf_public/sitemap.xml
+Sitemap: https://balkrishnagames.github.io/numbersmash_public/sitemap.xml
+Sitemap: https://balkrishnagames.github.io/game2048_public/sitemap.xml
+Sitemap: https://balkrishnagames.github.io/Card_Desk/sitemap.xml
+Sitemap: https://balkrishnagames.github.io/BlockRush/sitemap.xml
+Sitemap: https://balkrishnagames.github.io/wall_smash/sitemap.xml
+Sitemap: https://balkrishnagames.github.io/BalkrishnaCards/sitemap.xml

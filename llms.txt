@@ -1,25 +1,31 @@
-# Balkrishna Enterprise
+# Balkrishna Games (Balkrishna Enterprise)
 
-> Balkrishna Enterprise makes puzzle, reflex and card games and mindfulness apps for Android. Every app is free to play.
+> A small game studio making puzzle, reflex and card games and mindfulness apps. 13 games and apps on Google Play, all free to download. Double or Half and Number Smash are also on Roblox.
 
+Website: https://balkrishnagames.github.io/
 Contact: balkrishnagames@gmail.com
 
-## Games and apps on Google Play
-- [Double or Half](https://play.google.com/store/apps/details?id=com.balkrishnaenterprise.doubleorhalf): a free puzzle platformer, merge to double your number and split to halve it ([website](https://balkrishnagames.github.io/doubleorhalf_public/))
-- [Sudoku Master](https://play.google.com/store/apps/details?id=com.balkrishna.sudokumaster): Classic Sudoku in many languages
-- [Word Search](https://play.google.com/store/apps/details?id=com.balkrishna.wordsearch): Find the words, in your language
-- [2048](https://play.google.com/store/apps/details?id=com.balkrishnaenterprise.game2048): Slide and merge to reach 2048
-- [Block Forge](https://play.google.com/store/apps/details?id=com.pocketforge.blockforge): Fit the blocks, clear the lines
-- [Arrow Escape](https://play.google.com/store/apps/details?id=com.balkrishnaenterprise.arrowescape): Free every arrow from the board
-- [Cat Nook](https://play.google.com/store/apps/details?id=com.balkrishna.catnook): Dare to solve the cosy cat puzzles
-- [Stack Blaze](https://play.google.com/store/apps/details?id=com.balkrishna.stackblaze): Stack fast and keep your balance
-- [Spindle](https://play.google.com/store/apps/details?id=com.balkrishna.spindle): Train your mind and your fingers
-- [Balkrishna Cards](https://play.google.com/store/apps/details?id=com.balkrishna.cards): 3 Patti and many more card games
-- [Ananta Japa](https://play.google.com/store/apps/details?id=com.anantajapa.app): Japa counter, meditation and reminders
-- [Sticky Notes Pro](https://play.google.com/store/apps/details?id=com.balkrishna.stickynoteswidgetpro): Keep notes on your home screen
+## Puzzle games
+- [Double or Half](https://play.google.com/store/apps/details?id=com.balkrishnaenterprise.doubleorhalf): Merge to double, split to halve ([website](https://balkrishnagames.github.io/doubleorhalf_public/))
+- [Number Smash](https://play.google.com/store/apps/details?id=com.balkrishnaenterprise.numbersmash): Fire, merge and smash the numbers ([website](https://balkrishnagames.github.io/numbersmash_public/))
+- [Sudoku Master](https://play.google.com/store/apps/details?id=com.balkrishna.sudokumaster): Sudoku from 4x4 to 16x16, in many languages ([website](https://balkrishnagames.github.io/sudoku-master_public/))
+- [Word Search](https://play.google.com/store/apps/details?id=com.balkrishna.wordsearch): Find the words in 16 languages ([website](https://balkrishnagames.github.io/wordsearch-legal/))
+- [2048](https://play.google.com/store/apps/details?id=com.balkrishnaenterprise.game2048): Slide and merge to reach 2048 ([website](https://balkrishnagames.github.io/game2048_public/))
+- [Block Forge](https://play.google.com/store/apps/details?id=com.pocketforge.blockforge): Fit the blocks, clear the lines ([website](https://balkrishnagames.github.io/Block_puzzle/))
+- [Arrow Escape](https://play.google.com/store/apps/details?id=com.balkrishnaenterprise.arrowescape): Free every arrow from the maze ([website](https://balkrishnagames.github.io/ArrowEscape_declaration/))
+- [Cat Nook](https://play.google.com/store/apps/details?id=com.balkrishna.catnook): A cosy cat logic puzzle ([website](https://balkrishnagames.github.io/cat_nook/))
 
-## Coming next
-- [Number Smash](https://balkrishnagames.github.io/numbersmash_public/): a free cannon puzzle game, match the numbers and bring the tower down
+## Mind and reflex
+- [Stack Blaze](https://play.google.com/store/apps/details?id=com.balkrishna.stackblaze): Stack fast and keep your balance ([website](https://balkrishnagames.github.io/Stack_Blaze/))
+- [Spindle](https://play.google.com/store/apps/details?id=com.balkrishna.spindle): One tap, climb the embers ([website](https://balkrishnagames.github.io/spindle/))
 
-## Other pages
-- [Sudoku Master site](https://balkrishnagames.github.io/sudoku-master_public/)
+## Card games
+- [Balkrishna Cards](https://play.google.com/store/apps/details?id=com.balkrishna.cards): Teen Patti, Rummy and more card games ([website](https://balkrishnagames.github.io/BalkrishnaCards/))
+
+## Mindfulness and notes
+- [Ananta Japa](https://play.google.com/store/apps/details?id=com.anantajapa.app): Count your mantras by tap or voice ([website](https://balkrishnagames.github.io/Ananta_chant_legal/))
+- [Sticky Notes Pro](https://play.google.com/store/apps/details?id=com.balkrishna.stickynoteswidgetpro): Notes and checklists on your home screen ([website](https://balkrishnagames.github.io/Sticky-Notes-privacy/))
+
+## On Roblox
+- [Double or Half on Roblox](https://www.roblox.com/games/83681441997079/Double-or-Half-Number-Puzzle-Obby): The number puzzle obby: merge to double, split in half to slip through. 600 levels in 12 worlds.
+- [Number Smash on Roblox](https://www.roblox.com/games/109945008933275/Number-Smash-Cannon-Puzzle): Fire numbered balls at matching blocks and bring the tower down. 600 levels in 12 worlds.
